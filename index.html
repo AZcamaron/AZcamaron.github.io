@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>ULIPAC fletes y mudanzas</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos_ULIPAC1.css">
+</head>
+<body>
+<header>
+    <p><span class="ULIPAC"><h1>ULIPAC</h1></span><br><h3>fletes y mudanzas</h3></p>
+
+    <details name="acordeon">
+        <summary id="summary_cot">Cotizaciones</summary>
+        <form id="cotizaciones">
+            <label for="id_cliente">Cliente</label>
+            <select name="clientes" id="id_cliente" required>
+                <option value="">Selecciona un cliente...</option>
+            </select>
+
+            <label for="Tservicio">Tipo de servicio</label>
+            <select name="Servicios" id="Tservicio" required>
+                <option value="">Selecciona un servicio...</option>
+            </select>
+
+            <label for="costo">Costo</label>
+            <input type="number" required id="costo" min="0" step="0.01">
+
+            <label for="Ecotizacion">Estado cotización</label>
+            <select name="EstadoCotizacion" id="Ecotizacion">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Aprobada">Aprobada</option>
+                <option value="Rechazada">Rechazada</option>
+                <option value="Cancelada">Cancelada</option>
+            </select>
+
+            <label for="origen">Dirección de origen</label>
+            <input type="text" required id="origen">
+
+            <label for="destino">Dirección de destino</label>
+            <input type="text" required id="destino">
+
+            <button type="submit" id="addcotizacion">Solicitar cotización</button>
+        </form>
+    </details>
+
+    <details name="acordeon">
+        <summary id="summary_res">Reservas</summary>
+        <form id="reservas">
+            <label for="L_cotizaciones">Cotización</label>
+            <select name="L_cotizaciones" id="L_cotizaciones" required>
+                <option value="">Selecciona una cotización...</option>
+            </select>
+
+            <label for="L_vehiculos">Vehículos disponibles</label>
+            <select name="L_vehiculos" id="L_vehiculos" required>
+                <option value="">Selecciona un vehículo...</option>
+            </select>
+
+            <label for="L_choferes">Chofer asignado</label>
+            <select name="L_choferes" id="L_choferes" required>
+                <option value="">Selecciona un chofer...</option>
+            </select>
+
+            <label for="F_reserva">Fecha de servicio</label>
+            <input type="date" required id="F_reserva">
+
+            <label for="E_reserva">Estado reserva</label>
+            <select name="EstadoReserva" id="E_reserva">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="En proceso">En proceso</option>
+                <option value="Finalizada">Finalizada</option>
+                <option value="Cancelada">Cancelada</option>
+            </select>
+
+            <button type="submit" id="addreserva">Agendar Reserva</button>
+        </form>
+    </details>
+
+    <details name="acordeon">
+        <summary>Choferes</summary>
+        <form id="choferes">
+            <label for="N_chofer">Nombre completo</label>
+            <input type="text" id="N_chofer" placeholder="Nombre con apellidos" required>
+
+            <label for="T_chofer">Teléfono</label>
+            <input type="tel" id="T_chofer" required>
+
+            <label for="L_chofer">Licencia</label>
+            <input type="text" id="L_chofer" required>
+
+            <div class="estado_chofer">
+                <h3>Estado Chofer</h3>
+                <div class="E_radio">
+                    <label><input type="radio" name="estado_chofer" value="Disponible" required checked> Disponible</label>
+                    <label><input type="radio" name="estado_chofer" value="Ocupado" required> Ocupado</label>
+                    <label><input type="radio" name="estado_chofer" value="Inactivo" required> Inactivo</label>
+                </div>
+            </div>
+
+            <label for="curp_chofer">CURP</label>
+            <input type="text" id="curp_chofer" required>
+
+            <button type="submit" id="addchofer">Registrar Chofer</button>
+        </form>
+    </details>
+
+    <details name="acordeon">
+        <summary id="summary_serv">Servicios</summary>
+        <form id="servicios">
+            <label for="servname">Nombre servicio</label>
+            <input type="text" required id="servname">
+
+            <label for="desserv">Descripción</label>
+            <input type="text" required id="desserv">
+
+            <label for="Pbase">Precio base</label>
+            <input type="number" required id="Pbase" min="0" step="0.01">
+
+            <h3>Estado del servicio</h3>
+            <div class="T_radio">
+                <label><input type="radio" name="estado_servicio" value="Activo" required checked> Activo</label>
+                <label><input type="radio" name="estado_servicio" value="Inactivo" required> Inactivo</label>
+            </div>
+
+            <label for="cargmax">Carga Máx (kg)</label>
+            <input type="number" required id="cargmax" min="0">
+
+            <label for="cargmin">Carga Mín (kg)</label>
+            <input type="number" required id="cargmin" min="0">
+
+            <button type="submit" id="saveservicio">Agregar servicio</button>
+        </form>
+    </details>
+
+    <details name="acordeon">
+        <summary id="summary_vehicle">Vehículos</summary>
+        <form id="vehiculos">
+            <label for="modelo">Modelo</label>
+            <input type="text" id="modelo" required>
+
+            <label for="ano">Año</label>
+            <input type="number" id="ano" min="1980" max="2030" required>
+
+            <label for="nserie">Num serie</label>
+            <input type="text" required id="nserie">
+
+            <label for="placa">Placa</label>
+            <input type="text" required id="placa">
+
+            <label for="marca">Marca</label>
+            <input type="text" required id="marca">
+
+            <h3>Color</h3>
+            <div class="C_radio">
+                <label><input type="radio" name="color_vehiculo" value="Rojo" required> Rojo</label>
+                <label><input type="radio" name="color_vehiculo" value="Negro" required> Negro</label>
+                <label><input type="radio" name="color_vehiculo" value="Blanco" required checked> Blanco</label>
+            </div>
+
+            <h3>Función</h3>
+            <div class="T_radio">
+                <label><input type="radio" name="funcion_vehiculo" value="Transporte cargas" required checked> Transporte cargas</label>
+                <label><input type="radio" name="funcion_vehiculo" value="Ejecutivo" required> Ejecutivo</label>
+            </div>
+
+            <button type="submit" id="addvehiculo">Agregar vehículo</button>
+        </form>
+    </details>
+
+    <details name="acordeon">
+        <summary id="summary_client">Clientes</summary>
+        <form id="clientes">
+            <label for="Ncliente">Nombre</label>
+            <input type="text" required id="Ncliente">
+
+            <label for="Tcliente">Teléfono</label>
+            <input type="tel" required id="Tcliente">
+
+            <label for="EMcliente">Correo</label>
+            <input type="email" required id="EMcliente">
+
+            <button type="submit" id="ADDcliente">Guardar Cliente</button>
+        </form>
+    </details>
+</header>
+
+<div>
+    <img src="./imagenes/Gemini_generated_image_833ai3833ai3833a.jpg" alt="banner" class="banner">
+</div>
+
+<section class="mostrar" id="mostrar-registros">
+    <h2>Consulta de registros</h2>
+    <p>Selecciona una opción para consultar la información almacenada en modo estático (datos de ejemplo y cambios locales).</p>
+
+    <nav class="menu-registros" aria-label="Menú de consulta">
+        <button type="button" class="btn-registro" data-tabla="cotizaciones">Cotizaciones</button>
+        <button type="button" class="btn-registro" data-tabla="reservas">Reservas</button>
+        <button type="button" class="btn-registro" data-tabla="choferes">Choferes</button>
+        <button type="button" class="btn-registro" data-tabla="servicios">Servicios</button>
+        <button type="button" class="btn-registro" data-tabla="vehiculos">Vehículos</button>
+        <button type="button" class="btn-registro" data-tabla="clientes">Clientes</button>
+    </nav>
+
+    <!-- Barra de filtros dinámicos -->
+    <div id="filtros-panel" class="filtros-panel" style="display: none;">
+        <div class="filtro-grupo">
+            <label for="filtro-id">Filtrar por ID</label>
+            <input type="number" id="filtro-id" placeholder="Ej. 1" min="1">
+        </div>
+
+        <div class="filtro-grupo" id="grupo-filtro-mes">
+            <label for="filtro-mes">Filtrar por Mes</label>
+            <select id="filtro-mes">
+                <option value="">Todos los meses</option>
+                <option value="01">Enero</option>
+                <option value="02">Febrero</option>
+                <option value="03">Marzo</option>
+                <option value="04">Abril</option>
+                <option value="05">Mayo</option>
+                <option value="06">Junio</option>
+                <option value="07">Julio</option>
+                <option value="08">Agosto</option>
+                <option value="09">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+            </select>
+        </div>
+
+        <div class="filtro-grupo">
+            <label for="filtro-letra">Letra inicial</label>
+            <select id="filtro-letra">
+                <option value="">Todas (A - Z)</option>
+            </select>
+        </div>
+
+        <div class="filtro-grupo filtro-busqueda">
+            <label for="filtro-general">Búsqueda general</label>
+            <input type="text" id="filtro-general" placeholder="Buscar por nombre, estado, placa, dirección...">
+        </div>
+
+        <div class="filtro-grupo filtro-acciones">
+            <button type="button" id="btn-limpiar-filtros" class="btn-limpiar-filtros">Limpiar filtros</button>
+            <button type="button" id="btn-reset-demo" class="btn-reset-demo">Restaurar datos</button>
+        </div>
+    </div>
+
+    <div id="contador-registros" class="contador-registros"></div>
+
+    <div id="resultado-registros" aria-live="polite">
+        <p class="mensaje-registros">Selecciona una categoría para mostrar sus registros.</p>
+    </div>
+</section>
+
+<script src="FuncionesJS.js"></script>
+<footer>
+    ULIPAC Fletes y Mudanzas &copy; 2026
+</footer>
+</body>
+</html>
